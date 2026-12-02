@@ -1,0 +1,19 @@
+sudo adduser deploy
+sudo usermod -aG sudo deploy
+
+su - deploy
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+echo "PUBLIC_KEYY" >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+
+sudo nano /etc/ssh/sshd_config
+
+PubkeyAuthentication yes
+PermitRootLogin no
+PasswordAuthentication no
+
+sudo sshd -t
+
+# Trên Ubuntu / Debian
+sudo systemctl restart ssh
